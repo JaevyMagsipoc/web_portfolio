@@ -1,277 +1,1116 @@
+@ -0,0 +1,1116 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#05090d">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jaevy Magsipoc | Cybersecurity Developer</title>
 
-    <title>Jaevy Magsipoc | Cyber Resume</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&family=Press+Start+2P&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css">
+<style>
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --green: #00ff9d;
+    --dark-green: #00b878;
+    --pink: #ff2768;
+    --white: #f4fff9;
+    --background: #070c10;
+}
+
+body {
+    background: var(--background);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND GRID */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(0,255,157,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,255,157,.045) 1px, transparent 1px);
+    background-size: 50px 50px;
+    z-index: -3;
+    pointer-events: none;
+}
+
+.glow {
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: var(--green);
+    filter: blur(180px);
+    opacity: .16;
+    border-radius: 50%;
+    top: 20%;
+    left: 35%;
+    z-index: -2;
+    animation: glowMove 7s ease-in-out infinite alternate;
+}
+
+@keyframes glowMove {
+    from { transform: translate(-30px, -20px); }
+    to { transform: translate(100px, 70px); }
+}
+
+/* SCANLINES */
+
+.scanlines {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+    opacity: .12;
+    background: repeating-linear-gradient(
+        transparent 0px,
+        transparent 3px,
+        rgba(0,255,157,.12) 4px
+    );
+}
+
+/* NAVIGATION */
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    border-bottom: 1px solid rgba(0,255,157,.25);
+    background: rgba(7,12,16,.85);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--green);
+}
+
+.logo span {
+    color: var(--pink);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+nav ul a {
+    color: #aaa;
+    text-decoration: none;
+    font-family: 'Share Tech Mono', monospace;
+    transition: .3s;
+}
+
+nav ul a:hover {
+    color: var(--green);
+    text-shadow: 0 0 12px var(--green);
+}
+
+.menu {
+    display: none;
+    font-size: 28px;
+    color: var(--green);
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 88vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 55px;
+    padding: 65px 7%;
+}
+
+/* LEFT CYBER VISUAL */
+
+.visual {
+    height: 430px;
+    position: relative;
+    border: 3px solid #003e31;
+    border-radius: 15px;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 80%, #075b49, #101c27 60%, #060b10);
+    box-shadow: 0 0 25px rgba(0,255,157,.2);
+    animation: float 5s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.visual::before {
+    content: "SECURE TERMINAL // JM-001";
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    color: var(--green);
+    font: 12px 'Share Tech Mono';
+    z-index: 5;
+}
+
+.visual::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        transparent 45%,
+        rgba(0,255,157,.08) 50%,
+        transparent 55%
+    );
+    background-size: 100% 12px;
+    pointer-events: none;
+}
+
+/* COMPUTER SCREENS */
+
+.screen {
+    position: absolute;
+    border: 2px solid var(--green);
+    background: rgba(0,25,24,.9);
+    box-shadow: 0 0 18px rgba(0,255,157,.5);
+    color: var(--green);
+    padding: 10px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    animation: screenGlow 3s infinite alternate;
+}
+
+.screen.one {
+    width: 135px;
+    height: 110px;
+    top: 85px;
+    left: 25px;
+    transform: rotate(-7deg);
+}
+
+.screen.two {
+    width: 130px;
+    height: 120px;
+    top: 60px;
+    right: 25px;
+    transform: rotate(7deg);
+}
+
+.screen.three {
+    width: 115px;
+    height: 90px;
+    top: 190px;
+    right: 10px;
+}
+
+.screen.four {
+    width: 110px;
+    height: 80px;
+    top: 190px;
+    left: 10px;
+}
+
+@keyframes screenGlow {
+    from { box-shadow: 0 0 8px #00ff9d; }
+    to { box-shadow: 0 0 25px #00ff9d; }
+}
+
+/* TERMINAL TEXT */
+
+.screen p {
+    margin: 5px 0;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.screen p:nth-child(2) {
+    color: #ff4081;
+}
+
+/* HACKER SILHOUETTE */
+
+.hacker {
+    position: absolute;
+    width: 180px;
+    height: 245px;
+    bottom: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+}
+
+.head {
+    position: absolute;
+    top: 0;
+    left: 65px;
+    width: 55px;
+    height: 65px;
+    background: #a1b7ad;
+    border-radius: 45% 45% 40% 40%;
+    box-shadow: inset -10px 0 #45655b;
+}
+
+.head::before {
+    content: "";
+    position: absolute;
+    top: 35px;
+    left: 7px;
+    width: 42px;
+    height: 12px;
+    border: 2px solid #111;
+    border-radius: 5px;
+}
+
+.body-hacker {
+    position: absolute;
+    top: 60px;
+    left: 25px;
+    width: 135px;
+    height: 170px;
+    background: linear-gradient(90deg,#102c29,#34534a,#102c29);
+    clip-path: polygon(25% 0,75% 0,100% 100%,0 100%);
+    border-top: 3px solid var(--green);
+}
+
+.body-hacker::after {
+    content: "JM";
+    position: absolute;
+    top: 45px;
+    left: 52px;
+    color: var(--green);
+    font: 20px 'Orbitron';
+}
+
+/* DESK */
+
+.desk {
+    position: absolute;
+    height: 22px;
+    width: 100%;
+    bottom: 45px;
+    background: linear-gradient(#56766b,#162c28);
+    border-top: 3px solid var(--green);
+    z-index: 4;
+    box-shadow: 0 0 15px var(--green);
+}
+
+.visual-label {
+    position: absolute;
+    bottom: 10px;
+    right: 15px;
+    color: var(--green);
+    font: 11px 'Share Tech Mono';
+    z-index: 5;
+}
+
+/* RIGHT CONTENT */
+
+.intro {
+    animation: appear 1.2s ease both;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.tag {
+    display: inline-block;
+    padding: 10px 18px;
+    border: 1px solid rgba(0,255,157,.5);
+    color: var(--green);
+    font: 13px 'Share Tech Mono';
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+    box-shadow: 0 0 12px rgba(0,255,157,.1);
+}
+
+h1 {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(27px, 4vw, 48px);
+    line-height: 1.65;
+    color: var(--green);
+    text-shadow: 0 0 15px rgba(0,255,157,.5);
+}
+
+h1 span {
+    color: var(--pink);
+    display: block;
+    animation: glitch 4s infinite;
+}
+
+@keyframes glitch {
+    0%,90%,100% {
+        text-shadow: 0 0 10px var(--pink);
+        transform: translateX(0);
+    }
+    92% {
+        text-shadow: 3px 0 cyan,-3px 0 red;
+        transform: translateX(3px);
+    }
+    94% {
+        transform: translateX(-3px);
+    }
+}
+
+.role {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(12px, 2vw, 20px);
+    line-height: 1.8;
+    margin: 35px 0 25px;
+}
+
+.role span {
+    color: var(--green);
+}
+
+.description {
+    font-size: 15px;
+    color: #c4d0cb;
+    line-height: 2;
+    max-width: 650px;
+}
+
+/* BUTTONS */
+
+.buttons {
+    display: flex;
+    gap: 20px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    text-decoration: none;
+    padding: 16px 25px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 11px;
+    text-align: center;
+    border: 2px solid var(--green);
+    color: var(--green);
+    transition: .3s;
+    position: relative;
+}
+
+.btn.primary {
+    background: var(--green);
+    color: #03110c;
+    box-shadow: 4px 5px 0 #006d48;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px var(--green);
+}
+
+/* STATISTICS */
+
+.stats {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 45px;
+    flex-wrap: wrap;
+}
+
+.stat {
+    color: #aaa;
+    font: 13px 'Share Tech Mono';
+    max-width: 150px;
+    line-height: 1.6;
+}
+
+.stat strong {
+    color: #ffd84d;
+    font-size: 22px;
+}
+
+/* OTHER SECTIONS */
+
+section:not(.hero) {
+    padding: 90px 7%;
+}
+
+.section-title {
+    font: 25px 'Press Start 2P';
+    color: var(--green);
+    text-align: center;
+    margin-bottom: 45px;
+    line-height: 1.8;
+}
+
+.about-box {
+    max-width: 850px;
+    margin: auto;
+    padding: 35px;
+    border: 1px solid var(--green);
+    background: rgba(0,255,157,.04);
+    line-height: 2;
+    color: #ccc;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 25px;
+}
+
+.card {
+    border: 1px solid var(--green);
+    background: rgba(0,255,157,.04);
+    padding: 30px;
+    transition: .4s;
+}
+
+.card h3 {
+    font-family: 'Orbitron';
+    color: var(--green);
+    margin-bottom: 18px;
+}
+
+.card p {
+    color: #aaa;
+    line-height: 1.8;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 25px rgba(0,255,157,.3);
+}
+
+.skills {
+    max-width: 800px;
+    margin: auto;
+}
+
+.skill {
+    margin-bottom: 25px;
+}
+
+.skill h3 {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-family: 'Share Tech Mono';
+}
+
+.bar {
+    height: 12px;
+    background: #17251f;
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg,#00a86b,#00ff9d);
+    box-shadow: 0 0 15px var(--green);
+    transition: width 1.5s ease;
+}
+
+.contact {
+    text-align: center;
+    line-height: 2;
+}
+
+footer {
+    border-top: 1px solid rgba(0,255,157,.3);
+    text-align: center;
+    padding: 25px;
+    color: #888;
+    font: 13px 'Share Tech Mono';
+}
+
+footer span {
+    color: var(--green);
+}
+
+/* REVEAL ANIMATION */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 1s;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width:900px) {
+    .hero {
+        grid-template-columns: 1fr;
+        padding-top: 45px;
+    }
+
+    .visual {
+        max-width: 650px;
+        width: 100%;
+        margin: auto;
+    }
+
+    .intro {
+        text-align: center;
+    }
+
+    .description {
+        margin: auto;
+    }
+
+    .buttons, .stats {
+        justify-content: center;
+    }
+
+    .tag {
+        margin-top: 15px;
+    }
+}
+
+@media(max-width:600px) {
+    nav ul {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: #07100e;
+        flex-direction: column;
+        text-align: center;
+        padding: 25px;
+    }
+
+    nav ul.active {
+        display: flex;
+    }
+
+    .menu {
+        display: block;
+    }
+
+    .visual {
+        height: 330px;
+    }
+
+    .screen.one {
+        left: 8px;
+    }
+
+    .screen.two {
+        right: 8px;
+    }
+
+    .hacker {
+        transform: translateX(-50%) scale(.8);
+        transform-origin: bottom;
+    }
+
+    .section-title {
+        font-size: 17px;
+    }
+
+    .role {
+        font-size: 12px;
+    }
+
+    .btn {
+        font-size: 9px;
+        padding: 13px;
+    }
+
+    .stats {
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+</style>
 </head>
+
 <body>
 
-    <!-- Animated Background -->
-    <div class="matrix-bg"></div>
-    <div class="scanlines"></div>
-    <div class="cursor-glow"></div>
+<div class="glow"></div>
+<div class="scanlines"></div>
 
-    <!-- Navigation -->
-    <nav class="navbar">
-        <a href="#home" class="logo">J<span>M</span>_SYSTEM</a>
+<!-- NAVIGATION -->
 
-        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
-            ☰
-        </button>
+<nav>
+    <div class="logo">JM<span>.</span>DEV</div>
 
-        <div class="nav-links" id="navLinks">
-            <a href="#home">HOME</a>
-            <a href="#about">ABOUT</a>
-            <a href="#education">EDUCATION</a>
-            <a href="#skills">SKILLS</a>
-            <a href="#experience">EXPERIENCE</a>
+    <ul id="navLinks">
+        <li><a href="#home">HOME</a></li>
+        <li><a href="#about">ABOUT</a></li>
+        <li><a href="#skills">SKILLS</a></li>
+        <li><a href="#projects">PROJECTS</a></li>
+        <li><a href="#contact">CONTACT</a></li>
+    </ul>
+
+    <div class="menu" onclick="toggleMenu()">☰</div>
+</nav>
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+
+    <!-- LEFT CYBER ILLUSTRATION -->
+
+    <div class="visual">
+
+        <div class="screen one">
+            <p>root@jaevy:~</p>
+            <p>ACCESS GRANTED</p>
+            <p>Scanning...</p>
+            <p>0101010101</p>
+            <p>System secure</p>
         </div>
 
-        <button class="cyber-btn print-btn" onclick="printResume()">
-            PRINT RESUME
-        </button>
-    </nav>
-
-    <main class="container">
-
-        <!-- System Status -->
-        <div class="system-status">
-            <span class="status-dot"></span>
-            SYSTEM ONLINE
-            <span class="status-divider">|</span>
-            <span id="clock">00:00:00</span>
-            <span class="status-divider">|</span>
-            <span id="date"></span>
+        <div class="screen two">
+            <p>NETWORK STATUS</p>
+            <p>ONLINE ●</p>
+            <p>Firewall active</p>
+            <p>Protection: ON</p>
+            <p>IP: 192.168.x.x</p>
         </div>
 
-        <!-- Hero Section -->
-        <section class="hero reveal" id="home">
+        <div class="screen three">
+            <p>DEVELOPER MODE</p>
+            <p>HTML / CSS</p>
+            <p>JAVASCRIPT</p>
+            <p>VB.NET</p>
+        </div>
 
-            <div class="profile-wrapper">
-                <div class="orbit orbit-one"></div>
-                <div class="orbit orbit-two"></div>
+        <div class="screen four">
+            <p>CYBER SYSTEM</p>
+            <p>LOADING...</p>
+            <p>100% COMPLETE</p>
+        </div>
 
-                <div class="profile-photo">
-                    <img src="jaevy.jpg" alt="Jaevy Magsipoc">
-                </div>
+        <div class="hacker">
+            <div class="head"></div>
+            <div class="body-hacker"></div>
+        </div>
 
-                <span class="photo-status"></span>
+        <div class="desk"></div>
+
+        <div class="visual-label">
+            JM DIGITAL WORKSPACE // 2026
+        </div>
+
+    </div>
+
+    <!-- RIGHT INTRODUCTION -->
+
+    <div class="intro">
+
+        <div class="tag">
+            CYBERSECURITY • DEVELOPMENT • BUILDER
+        </div>
+
+        <h1>
+            JAEVY
+            <span>MAGSIPOC</span>
+        </h1>
+
+        <h2 class="role">
+            <span id="typing"></span>
+        </h2>
+
+        <p class="description">
+            I am Jaevy Magsipoc, an aspiring developer
+            passionate about technology, programming,
+            and cybersecurity. I enjoy building digital
+            solutions, exploring computer systems,
+            and learning new technologies. My mission
+            is to turn creative ideas into powerful
+            digital experiences.
+        </p>
+
+        <div class="buttons">
+            <a href="#projects" class="btn primary">
+                VIEW PROJECTS
+            </a>
+
+            <a href="#about" class="btn">
+                MY STORY
+            </a>
+        </div>
+
+        <div class="stats">
+
+            <div class="stat">
+                <strong class="counter" data-target="3">0</strong>
+                <br>Development Technologies
             </div>
 
-            <div class="hero-text">
-
-                <p class="terminal-text">
-                    > INITIALIZING PROFILE...
-                </p>
-
-                <h1>
-                    JAEVY <span class="neon-text">MAGSIPOC</span>
-                </h1>
-
-                <h2 id="typing-title"></h2>
-
-                <p class="intro">
-                    A hardworking, responsible, and motivated individual
-                    ready to learn, grow, and contribute to a professional
-                    organization.
-                </p>
-
-                <div class="hero-buttons">
-                    <a href="#contact" class="cyber-btn">
-                        CONTACT ME
-                    </a>
-
-                    <a href="#education" class="cyber-btn outline">
-                        VIEW PROFILE
-                    </a>
-                </div>
-
-                <div class="hero-footer">
-                    <span>PROFILE ID: JM-1996</span>
-                    <span>ACCESS LEVEL: PUBLIC</span>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- Contact and Personal Information -->
-        <section class="info-grid">
-
-            <div class="cyber-card reveal" id="contact">
-                <h3>// CONTACT INFORMATION</h3>
-                <div class="line"></div>
-
-                <p><span>PHONE:</span> YOUR PHONE NUMBER</p>
-                <p><span>EMAIL:</span> YOUR EMAIL ADDRESS</p>
-                <p><span>ADDRESS:</span> Baloc, Sto. Domingo, Nueva Ecija</p>
+            <div class="stat">
+                <strong class="counter" data-target="4">0</strong>
+                <br>Technical Skills
             </div>
 
-            <div class="cyber-card reveal">
-                <h3>// PERSONAL INFORMATION</h3>
-                <div class="line"></div>
-
-                <p><span>DATE OF BIRTH:</span> December 06, 1996</p>
-                <p><span>AGE:</span> <span id="age">30</span> years old</p>
-                <p><span>GENDER:</span> Male</p>
-                <p><span>CIVIL STATUS:</span> Married</p>
-                <p><span>NATIONALITY:</span> Filipino</p>
+            <div class="stat">
+                <strong class="counter" data-target="100">0</strong>%
+                <br>Passion for Learning
             </div>
 
-        </section>
+        </div>
 
-        <!-- Career Objective -->
-        <section class="cyber-card reveal" id="about">
-            <h3>// CAREER OBJECTIVE</h3>
-            <div class="line"></div>
+    </div>
 
+</section>
+
+<!-- ABOUT -->
+
+<section id="about" class="reveal">
+
+    <h2 class="section-title">MY STORY</h2>
+
+    <div class="about-box">
+        Hello! My name is <strong>Jaevy Magsipoc</strong>.
+
+        I am passionate about computers, technology,
+        web development, and programming.
+
+        I enjoy learning how systems work and creating
+        websites and applications. I believe that
+        continuous learning, creativity, and dedication
+        are important in becoming a successful developer.
+
+        My goal is to become a skilled IT professional
+        and contribute to the digital world.
+    </div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills" class="reveal">
+
+    <h2 class="section-title">TECHNICAL SKILLS</h2>
+
+    <div class="skills">
+
+        <div class="skill">
+            <h3>HTML <span>90%</span></h3>
+            <div class="bar">
+                <div class="fill" data-width="90%"></div>
+            </div>
+        </div>
+
+        <div class="skill">
+            <h3>CSS <span>80%</span></h3>
+            <div class="bar">
+                <div class="fill" data-width="80%"></div>
+            </div>
+        </div>
+
+        <div class="skill">
+            <h3>JAVASCRIPT <span>65%</span></h3>
+            <div class="bar">
+                <div class="fill" data-width="65%"></div>
+            </div>
+        </div>
+
+        <div class="skill">
+            <h3>VB.NET <span>75%</span></h3>
+            <div class="bar">
+                <div class="fill" data-width="75%"></div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects" class="reveal">
+
+    <h2 class="section-title">MY PROJECTS</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>01 / WEB DEVELOPMENT</h3>
             <p>
-                To obtain a position in a reputable company where I can
-                apply my knowledge, develop my skills, gain valuable
-                experience, and contribute positively to the success
-                of the organization.
+                Creating responsive and creative
+                websites using HTML, CSS and JavaScript.
             </p>
-        </section>
+        </div>
 
-        <!-- Education -->
-        <section class="cyber-card reveal" id="education">
-            <h3>// EDUCATIONAL BACKGROUND</h3>
-            <div class="line"></div>
-
-            <div class="education-list">
-
-                <div class="education-item">
-                    <span class="bullet"></span>
-                    <div>
-                        <h4>COLLEGE</h4>
-                        <p>University of Antique</p>
-                    </div>
-                </div>
-
-                <div class="education-item">
-                    <span class="bullet"></span>
-                    <div>
-                        <h4>HIGH SCHOOL</h4>
-                        <p>NAVS</p>
-                    </div>
-                </div>
-
-                <div class="education-item">
-                    <span class="bullet"></span>
-                    <div>
-                        <h4>ELEMENTARY</h4>
-                        <p>Condes Elementary School</p>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- Skills -->
-        <section class="cyber-card reveal" id="skills">
-            <h3>// TECHNICAL & PERSONAL SKILLS</h3>
-            <div class="line"></div>
-
-            <div class="skill">
-                <div class="skill-info">
-                    <p>Computer Literate</p>
-                    <span>85%</span>
-                </div>
-                <div class="skill-bar">
-                    <span data-width="85%"></span>
-                </div>
-            </div>
-
-            <div class="skill">
-                <div class="skill-info">
-                    <p>Basic HTML and CSS</p>
-                    <span>65%</span>
-                </div>
-                <div class="skill-bar">
-                    <span data-width="65%"></span>
-                </div>
-            </div>
-
-            <div class="skill">
-                <div class="skill-info">
-                    <p>Communication Skills</p>
-                    <span>85%</span>
-                </div>
-                <div class="skill-bar">
-                    <span data-width="85%"></span>
-                </div>
-            </div>
-
-            <div class="skill">
-                <div class="skill-info">
-                    <p>Time Management</p>
-                    <span>90%</span>
-                </div>
-                <div class="skill-bar">
-                    <span data-width="90%"></span>
-                </div>
-            </div>
-
-            <div class="skill">
-                <div class="skill-info">
-                    <p>Teamwork and Cooperation</p>
-                    <span>90%</span>
-                </div>
-                <div class="skill-bar">
-                    <span data-width="90%"></span>
-                </div>
-            </div>
-        </section>
-
-        <!-- Work Experience -->
-        <section class="cyber-card reveal" id="experience">
-            <h3>// WORK EXPERIENCE</h3>
-            <div class="line"></div>
-
-            <h4>FRESH GRADUATE</h4>
-            <p class="green-text">NO WORK EXPERIENCE YET</p>
-
+        <div class="card">
+            <h3>02 / LOGIN SYSTEM</h3>
             <p>
-                Willing to learn, accept new challenges, and develop
-                professional skills through training and actual
-                work experience.
+                User login and registration system
+                using VB.NET and PostgreSQL.
             </p>
-        </section>
+        </div>
 
-        <!-- Personal Statement -->
-        <section class="cyber-card reveal">
-            <h3>// PERSONAL STATEMENT</h3>
-            <div class="line"></div>
-
+        <div class="card">
+            <h3>03 / CYBERSECURITY</h3>
             <p>
-                I am a hardworking, responsible, and motivated individual
-                who is willing to learn and improve my professional skills.
-                I can work independently and cooperate with others to
-                achieve common goals.
+                Exploring computer security,
+                digital protection and ethical
+                cybersecurity concepts.
             </p>
-        </section>
+        </div>
 
-        <!-- Character References -->
-        <section class="cyber-card reveal">
-            <h3>// CHARACTER REFERENCES</h3>
-            <div class="line"></div>
+    </div>
 
-            <p>Available upon request.</p>
-        </section>
+</section>
 
-        <!-- Footer -->
-        <footer>
-            <p>© <span id="year"></span> JAEVY MAGSIPOC</p>
-            <p class="green-text">SYSTEM STATUS: ONLINE</p>
-            <p class="footer-small">END OF PROFILE TRANSMISSION_</p>
-        </footer>
+<!-- CONTACT -->
 
-    </main>
+<section id="contact" class="reveal">
 
-    <script src="script.js"></script>
-</body>
-</html>
+    <h2 class="section-title">CONTACT ME</h2>
+
+    <div class="contact">
+        <p>
+            Have a project or idea?
+            Let's create something amazing together!
+        </p>
+
+        <br>
+
+        <a href="mailto:your-email@example.com" class="btn primary">
+            SEND EMAIL
+        </a>
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    © 2026 JAEVY MAGSIPOC
+    <br>
+    SYSTEM STATUS: <span>ONLINE ●</span>
+</footer>
+
+<script>
+
+
+const words = [
+    "SECURITY ENTHUSIAST",
+    "WEB DEVELOPER",
+    "PROGRAMMER",
+    "TECHNOLOGY BUILDER"
+];
+
+let wordIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+function typeEffect() {
+
+    const typing = document.getElementById("typing");
+    const current = words[wordIndex];
+
+    if (!typing) return;
+
+    if (!deleting) {
+
+        typing.textContent = current.substring(0, charIndex + 1);
+        charIndex++;
+
+        if (charIndex === current.length) {
+            deleting = true;
+            setTimeout(typeEffect, 1500);
+            return;
+        }
+
+    } else {
+
+        typing.textContent = current.substring(0, charIndex - 1);
+        charIndex--;
+
+        if (charIndex === 0) {
+            deleting = false;
+            wordIndex = (wordIndex + 1) % words.length;
+        }
+    }
+
+    setTimeout(typeEffect, deleting ? 45 : 100);
+}
+
+typeEffect();
+
+
+/* MOBILE MENU */
+
+function toggleMenu() {
+
+    document.getElementById("navLinks")
+        .classList.toggle("active");
+
+}
+
+document.querySelectorAll("#navLinks a").forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        document.getElementById("navLinks")
+            .classList.remove("active");
+
+    });
+
+});
+
+
+/* SCROLL REVEAL */
+
+const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add("show");
+
+            observer.unobserve(entry.target);
+
+        }
+
+    });
+
+}, { threshold: 0.15 });
+
+document.querySelectorAll(".reveal").forEach(section => {
+
+    observer.observe(section);
+
+});
+
+
+/* SKILL BAR ANIMATION */
+
+const skillObserver = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            const bar = entry.target;
+
+            bar.style.width = bar.dataset.width;
+
+            skillObserver.unobserve(bar);
+
+        }
+
+    });
+
+}, { threshold: 0.3 });
+
+document.querySelectorAll(".fill").forEach(bar => {
+
+    skillObserver.observe(bar);
+
+});
+
+
+/* ANIMATED COUNTERS */
+
+const counterObserver = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            const counter = entry.target;
+            const target = Number(counter.dataset.target);
+
+            let current = 0;
+
+            const increment = Math.max(1, Math.ceil(target / 60));
+
+            const timer = setInterval(() => {
+
+                current += increment;
+
+                if (current >= target) {
+
+                    current = target;
+
+                    clearInterval(timer);
+
+                }
+
+                counter.textContent = current;
+
+            }, 25);
+
+            counterObserver.unobserve(counter);
+
+        }
+
+    });
+
+}, { threshold: 0.5 });
+
+document.querySelectorAll(".counter").forEach(counter => {
+
+    counterObserver.observe(counter);
+
+});
+
+
+/* MOUSE PARALLAX */
+
+const visual = document.querySelector(".visual");
+
+if (visual) {
+
+    visual.addEventListener("mousemove", event => {
+
+        if (window.innerWidth > 900) {
+
+            const rect = visual.getBoundingClientRect();
+
+            const x = (event.clientX - rect.left) / rect.width - 0.5;
+            const y = (event.clientY - rect.top) / rect.height - 0.5;
+
+            visual.style.transform =
+                `perspective(800px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg)`;
+
+        }
+
+    });
+
+    visual.addEventListener("mouseleave", () => {
+
+        visual.style.transform = "";
+
+    });
+
+}
+
+</script>
+7m
