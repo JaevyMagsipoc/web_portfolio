@@ -3,9 +3,275 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="theme-color" content="#05090d">
+
+    <title>Jaevy Magsipoc | Cyber Resume</title>
+
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>this is my first web page publish test </h1>
+
+    <!-- Animated Background -->
+    <div class="matrix-bg"></div>
+    <div class="scanlines"></div>
+    <div class="cursor-glow"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="#home" class="logo">J<span>M</span>_SYSTEM</a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+            ☰
+        </button>
+
+        <div class="nav-links" id="navLinks">
+            <a href="#home">HOME</a>
+            <a href="#about">ABOUT</a>
+            <a href="#education">EDUCATION</a>
+            <a href="#skills">SKILLS</a>
+            <a href="#experience">EXPERIENCE</a>
+        </div>
+
+        <button class="cyber-btn print-btn" onclick="printResume()">
+            PRINT RESUME
+        </button>
+    </nav>
+
+    <main class="container">
+
+        <!-- System Status -->
+        <div class="system-status">
+            <span class="status-dot"></span>
+            SYSTEM ONLINE
+            <span class="status-divider">|</span>
+            <span id="clock">00:00:00</span>
+            <span class="status-divider">|</span>
+            <span id="date"></span>
+        </div>
+
+        <!-- Hero Section -->
+        <section class="hero reveal" id="home">
+
+            <div class="profile-wrapper">
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+
+                <div class="profile-photo">
+                    <img src="jaevy.jpg" alt="Jaevy Magsipoc">
+                </div>
+
+                <span class="photo-status"></span>
+            </div>
+
+            <div class="hero-text">
+
+                <p class="terminal-text">
+                    > INITIALIZING PROFILE...
+                </p>
+
+                <h1>
+                    JAEVY <span class="neon-text">MAGSIPOC</span>
+                </h1>
+
+                <h2 id="typing-title"></h2>
+
+                <p class="intro">
+                    A hardworking, responsible, and motivated individual
+                    ready to learn, grow, and contribute to a professional
+                    organization.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#contact" class="cyber-btn">
+                        CONTACT ME
+                    </a>
+
+                    <a href="#education" class="cyber-btn outline">
+                        VIEW PROFILE
+                    </a>
+                </div>
+
+                <div class="hero-footer">
+                    <span>PROFILE ID: JM-1996</span>
+                    <span>ACCESS LEVEL: PUBLIC</span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Contact and Personal Information -->
+        <section class="info-grid">
+
+            <div class="cyber-card reveal" id="contact">
+                <h3>// CONTACT INFORMATION</h3>
+                <div class="line"></div>
+
+                <p><span>PHONE:</span> YOUR PHONE NUMBER</p>
+                <p><span>EMAIL:</span> YOUR EMAIL ADDRESS</p>
+                <p><span>ADDRESS:</span> Baloc, Sto. Domingo, Nueva Ecija</p>
+            </div>
+
+            <div class="cyber-card reveal">
+                <h3>// PERSONAL INFORMATION</h3>
+                <div class="line"></div>
+
+                <p><span>DATE OF BIRTH:</span> December 06, 1996</p>
+                <p><span>AGE:</span> <span id="age">30</span> years old</p>
+                <p><span>GENDER:</span> Male</p>
+                <p><span>CIVIL STATUS:</span> Married</p>
+                <p><span>NATIONALITY:</span> Filipino</p>
+            </div>
+
+        </section>
+
+        <!-- Career Objective -->
+        <section class="cyber-card reveal" id="about">
+            <h3>// CAREER OBJECTIVE</h3>
+            <div class="line"></div>
+
+            <p>
+                To obtain a position in a reputable company where I can
+                apply my knowledge, develop my skills, gain valuable
+                experience, and contribute positively to the success
+                of the organization.
+            </p>
+        </section>
+
+        <!-- Education -->
+        <section class="cyber-card reveal" id="education">
+            <h3>// EDUCATIONAL BACKGROUND</h3>
+            <div class="line"></div>
+
+            <div class="education-list">
+
+                <div class="education-item">
+                    <span class="bullet"></span>
+                    <div>
+                        <h4>COLLEGE</h4>
+                        <p>University of Antique</p>
+                    </div>
+                </div>
+
+                <div class="education-item">
+                    <span class="bullet"></span>
+                    <div>
+                        <h4>HIGH SCHOOL</h4>
+                        <p>NAVS</p>
+                    </div>
+                </div>
+
+                <div class="education-item">
+                    <span class="bullet"></span>
+                    <div>
+                        <h4>ELEMENTARY</h4>
+                        <p>Condes Elementary School</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section class="cyber-card reveal" id="skills">
+            <h3>// TECHNICAL & PERSONAL SKILLS</h3>
+            <div class="line"></div>
+
+            <div class="skill">
+                <div class="skill-info">
+                    <p>Computer Literate</p>
+                    <span>85%</span>
+                </div>
+                <div class="skill-bar">
+                    <span data-width="85%"></span>
+                </div>
+            </div>
+
+            <div class="skill">
+                <div class="skill-info">
+                    <p>Basic HTML and CSS</p>
+                    <span>65%</span>
+                </div>
+                <div class="skill-bar">
+                    <span data-width="65%"></span>
+                </div>
+            </div>
+
+            <div class="skill">
+                <div class="skill-info">
+                    <p>Communication Skills</p>
+                    <span>85%</span>
+                </div>
+                <div class="skill-bar">
+                    <span data-width="85%"></span>
+                </div>
+            </div>
+
+            <div class="skill">
+                <div class="skill-info">
+                    <p>Time Management</p>
+                    <span>90%</span>
+                </div>
+                <div class="skill-bar">
+                    <span data-width="90%"></span>
+                </div>
+            </div>
+
+            <div class="skill">
+                <div class="skill-info">
+                    <p>Teamwork and Cooperation</p>
+                    <span>90%</span>
+                </div>
+                <div class="skill-bar">
+                    <span data-width="90%"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Work Experience -->
+        <section class="cyber-card reveal" id="experience">
+            <h3>// WORK EXPERIENCE</h3>
+            <div class="line"></div>
+
+            <h4>FRESH GRADUATE</h4>
+            <p class="green-text">NO WORK EXPERIENCE YET</p>
+
+            <p>
+                Willing to learn, accept new challenges, and develop
+                professional skills through training and actual
+                work experience.
+            </p>
+        </section>
+
+        <!-- Personal Statement -->
+        <section class="cyber-card reveal">
+            <h3>// PERSONAL STATEMENT</h3>
+            <div class="line"></div>
+
+            <p>
+                I am a hardworking, responsible, and motivated individual
+                who is willing to learn and improve my professional skills.
+                I can work independently and cooperate with others to
+                achieve common goals.
+            </p>
+        </section>
+
+        <!-- Character References -->
+        <section class="cyber-card reveal">
+            <h3>// CHARACTER REFERENCES</h3>
+            <div class="line"></div>
+
+            <p>Available upon request.</p>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>© <span id="year"></span> JAEVY MAGSIPOC</p>
+            <p class="green-text">SYSTEM STATUS: ONLINE</p>
+            <p class="footer-small">END OF PROFILE TRANSMISSION_</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
 </body>
 </html>
